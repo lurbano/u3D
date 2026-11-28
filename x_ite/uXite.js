@@ -114,28 +114,28 @@ class uXite{
             return this;
         }
 
-        pos(v = new X3D.SFVec3f(0, 0, 0)) {
-            this.transform.translation = v;
+        pos(x=0, y=0, z=0) {
+            this.transform.translation = new X3D.SFVec3f(x, y, z);
             return this;
         }
 
-        rotate(r = new X3D.SFRotation(0, 1, 0, Math.PI / 4)) {
-            this.transform.rotation = r;
+        rotate(xa=0,ya=1,za=0,angle=Math.PI/4) {
+            this.transform.rotation = new X3D.SFRotation(xa,yz,za,angle);
             return this;
         }
 
-        size(v = new X3D.SFVec3f(1, 1, 1)) {
-            this.transform.scale = v;
+        size(x=1, y=1, z=1) {
+            this.transform.scale = new X3D.SFVec3f(x,y,z);
             return this;
         }
 
-        color(c = new X3D.SFColor(1, 1, 1)) {
+        color(r=1, g=1, b=1) {
             // console.log("color:",c);
-            this.material.diffuseColor = c;
+            this.material.diffuseColor = new X3D.SFColor(r, g, b);
             return this;
         }
 
-        addLink(url, target = "_blank") {
+        addLink(url="https://soriki.com/x3d", target = "_blank") {
 
             this.addTouchSensor(() => {
                 window.open(url, target);
@@ -144,9 +144,9 @@ class uXite{
             return this;
         }
 
-        image(imgURL = new X3D.MFString("./images/FullMoon2010.jpeg")){
+        image(imgURL = "./images/FullMoon2010.jpeg"){
             this.texture = this.scene.createNode("ImageTexture");
-            this.texture.url = imgURL;
+            this.texture.url = new X3D.MFString(imgURL);
             this.appearance.texture = this.texture;
             return this;
         }
@@ -188,9 +188,9 @@ class uXite{
             return this;
         }
 
-        videoLoad(videoURL = new X3D.MFString("./video/shark-clip.mp4"), loop=false){
+        videoLoad(videoURL = "./video/shark-clip.mp4", loop=false){
             this.movieTexture = this.scene.createNode("MovieTexture");
-            this.movieTexture.url = videoURL;
+            this.movieTexture.url = new X3D.MFString(videoURL);
             this.movieTexture.loop = loop;
             this.appearance.texture = this.movieTexture;
             return this;
@@ -208,14 +208,14 @@ class uXite{
         }
 
         addProximitySensor(
-            size = new X3D.SFVec3f(5, 5, 5),
+            x = 5, y=5, z=5,
             callback = null
         ) {
 
             this.proximitySensor =
                 this.scene.createNode("ProximitySensor");
 
-            this.proximitySensor.size = size;
+            this.proximitySensor.size = new X3D.SFVec3f(x, y, z);
             this.proximitySensor.enabled = true;
 
             // Attach sensor to the Transform

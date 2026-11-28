@@ -46,7 +46,7 @@
         // const transform   = scene.createNode("Transform");
         uX = new uXite(browser, scene);
         box = uX.addBox();
-        box.color(new X3D.SFColor(0,0,1));
+        box.color(0,0,1);
         box.image();
         box.audioLoad();
         box.videoLoad();
@@ -63,7 +63,7 @@
         });
 
 
-        box.addProximitySensor(new X3D.SFVec3f(5,5,5), 
+        box.addProximitySensor(5,5,5, 
             (box, active) => {
                 if (active) {
                     box.audioPlay();
@@ -76,9 +76,9 @@
         )
 
         linkBox = uX.addBox();
-        linkBox.color(new X3D.SFColor(0,1,0));
-        linkBox.pos(new X3D.SFVec3f(3,0,0));
-        linkBox.size(new X3D.SFVec3f(1,1,3));
+        linkBox.color(1,1,0);
+        linkBox.pos(3,0,0);
+        linkBox.size(1,1,3);
         linkBox.addLink("https://soriki.com");
         
         
