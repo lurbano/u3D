@@ -1,5 +1,5 @@
 class uXite{
-        constructor(browser, scene){
+        constructor(browser, scene, viewpoint=null){
 
             this.browser = browser;
             this.scene = scene;
@@ -17,13 +17,21 @@ class uXite{
             // scene.rootNodes.push(this.defaultViewpoint);
 
             this.viewpoints = []
+
+            if (viewpoint) {
+                this.viewpoints.push(viewpoint);
+            }
+            else {
+                this.addViewpoint({
+                    position    : new X3D.SFVec3f(0, 0, 10),
+                    orientation : new X3D.SFRotation(0, 0, 1, 0),
+                    description : "Default (hallway)",
+                    bind        : true
+                });
+            }
+
+            
                 
-            this.addViewpoint({
-                position    : new X3D.SFVec3f(0, 0, 10),
-                orientation : new X3D.SFRotation(0, 0, 1, 0),
-                description : "Default (hallway)",
-                bind        : true
-            });
 
         }
 
