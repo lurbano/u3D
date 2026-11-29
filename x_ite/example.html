@@ -80,7 +80,28 @@
         linkBox.pos(3,0,0);
         linkBox.size(1,1,3);
         linkBox.addLink("https://soriki.com");
+
+        uX.addViewpoint({
+            position    : new X3D.SFVec3f(1, 1.5, 12),
+            orientation : new X3D.SFRotation(0,1,0,0.2),
+            fieldofview : "0.785",
+            centerofrotation: "-1, 1.5, 0",
+            znear       :"-1",
+            zfar        : "-1",
+            description : "(hallway)",
+            bind        : true
+        })
         
+        uX.addViewpoint({
+            position    : new X3D.SFVec3f(12.5, 1.5, 0),
+            orientation : new X3D.SFRotation(0,1,0,1.57),
+            fieldofview : "0.785",
+            centerofrotation: "-2,1.5,0",
+            znear       :"-1",
+            zfar        : "-1",
+            description : "(perp.)",
+            bind        : false
+        })
         
         await browser.replaceWorld(scene);
     });
