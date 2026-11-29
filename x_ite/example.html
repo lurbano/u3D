@@ -75,6 +75,11 @@
             }
         )
 
+        rmBox = uX.addBox();
+        rmBox.color(1,1,.5);
+        rmBox.pos(-3,0,0);
+        rmBox.size(1,1,3);
+
         linkBox = uX.addBox();
         linkBox.color(1,1,0);
         linkBox.pos(3,0,0);
@@ -102,6 +107,8 @@
             description : "(perp.)",
             bind        : false
         })
+
+        rmBox.remove();
         
         await browser.replaceWorld(scene);
     });
